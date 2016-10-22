@@ -1,0 +1,2 @@
+# Order of calling middlewares
+In the configuration file named middlewares under the config/ directory, each line contains a full qualified name of function will be called when a request come in. The calling order is from top to down, each middlewares, except the first one, will be invoked depends on its previous one.
