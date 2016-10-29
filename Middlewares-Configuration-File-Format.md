@@ -9,3 +9,20 @@ Every function as middlewares must be the following signature
 ```
 
 When a middleware function is called, the parameter next will be filled a function which when is called also, will call the next function under the current one in the configuration file.
+
+# Built-in middlewares
+
+## access-log
+For every request, collects information from both request and response, and write to log files under directory /log/. The structure of one line log message is similar the the access log of NGINX
+
+## compress
+For every request, if the value of the header "Accept-Encoding" includes sub-string "gzip", this function will encode the original response body into bytes in GZIP format, and return to client.
+
+## parse-body
+For every request, if the value of header "Content-Type" is recognized, then the body of incomming HTTP body will be parsed by a suitable parser. Now this middleware only support the following Content-Type:
+
+* application/json
+* application/x-www-form-urlencoded
+
+## static-file
+For every request, if the path of it starts with a prefix specified in the configuration file's static-file section, this middleware will construct a path for file under directory /static/, return this pathname if exists, or respond 404 if file doesn't exist
