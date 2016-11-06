@@ -18,6 +18,9 @@ For every request, collects information from both request and response, and writ
 ## compress
 For every request, if the value of the header "Accept-Encoding" includes sub-string "gzip", this function will encode the original response body into bytes in GZIP format, and return to client.
 
+## handle-error
+For every request, if there is a condition(exception in other languages) signaled by the NEXT procedures, it will be catched by this middleware and converted to a response of HTTP code 500, and the backtrace of this condition as its HTTP body, send back to client.
+
 ## parse-body
 For every request, if the value of header "Content-Type" is recognized, then the body of incomming HTTP body will be parsed by a suitable parser. Now this middleware only support the following Content-Type:
 
