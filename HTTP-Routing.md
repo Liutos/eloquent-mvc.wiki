@@ -32,7 +32,7 @@ In the code above, there's a special notation #/"/post/\\w+". Sequence "#/" is a
 
 It's useful because regular expressions are used in many cases.
 
-## Customize
+### Customize uri-template
 The mechanism of matching path-info and uri-template is customizable. This is handled by the generic function PATH-INFO= exported from package ELOQUENT.MVC.ROUTER. Specilized the first parameter to a (eql :keyword) form, a new mode is created. For example, in the source code of Eloquent-MVC, the :STRICT mode is implemented by the following code:
 
 ```lisp
@@ -40,3 +40,24 @@ The mechanism of matching path-info and uri-template is customizable. This is ha
   "Return true when PATH-INFO is the same as URI-TEMPLATE."
   (string= path-info uri-template))
 ```
+
+## Syntax about action
+The action can be a symbol denote a function or a list of the following form:
+
+```lisp
+(function-name arg0 arg1 ...)
+```
+
+Normally, if the action is just a symbol(a function's name), it will be called by passing one argument, the HTTP request object. If the action is a list form, then all the argN is extracted from URL by parsing a request'a path-info according to uri-template. For example, there's a uri-template as follow
+
+```lisp
+(:template "/post/:id")
+```
+
+If the path-info of a request object is "/post/abc", then the router system will generate a plist as follow
+
+```lisp
+(:id "abc")
+```
+
+At this time, according to the arg0, the symbol ID, in the action form, the dispatcher will passed the value "abc" extracted from the plist above to the action handler. So the action handler just need to accept one parameter, the ID.
