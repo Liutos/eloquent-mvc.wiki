@@ -22,3 +22,10 @@ ln -s /tmp/eloquent-mvc/eloquent-mvc.asd .
 ```lisp
 (ql:quicklisp 'eloquent-mvc)
 ```
+
+## Create a project
+The Eloquent-MVC provides a function for creating a project satisfied the structure conventions quickly. This function, ELOQUENT.MVC.PROJECT::MAKE-PROJECT, is built on the QUICKPROJECT:MAKE-PROJECT. Assumes we're going to start a project named "foobar", under the directory "/tmp/", run the following Common Lisp code:
+
+```lisp
+(eloquent.mvc.project::make-project "/tmp/foobar")
+```
