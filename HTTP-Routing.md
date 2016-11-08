@@ -54,10 +54,20 @@ Normally, if the action is just a symbol(a function's name), it will be called b
 (:template "/post/:id")
 ```
 
+and the action is
+
+```lisp
+(foobar id)
+```
+
 If the path-info of a request object is "/post/abc", then the router system will generate a plist as follow
 
 ```lisp
 (:id "abc")
 ```
 
-At this time, according to the arg0, the symbol ID, in the action form, the dispatcher will passed the value "abc" extracted from the plist above to the action handler. So the action handler just need to accept one parameter, the ID.
+At this time, according to the arg0, the symbol ID, in the action form, the dispatcher will passed the value "abc" extracted from the plist above to the action handler. So the action handler just need to accept one parameter, the ID. It's equivalent to the following form:
+
+```lisp
+(foobar "abc")
+```
