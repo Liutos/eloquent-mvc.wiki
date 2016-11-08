@@ -1,5 +1,5 @@
 # Format of routing config
-A routing rule is consist of at least three components: a HTTP method, a URI template and a name to the function handled a client request. These components are combined into a list, and all these lists combined to be a complete router rules. Here is an example:
+A routing rule is consist of at least three components: a HTTP method, a URI template and a name to the function handled a client request. These components are collected into a list, and all these lists are collected as a complete router rules. Here is an example:
 
 ```lisp
 ((:get "/foobar" com.liutos.paw.controller:foobar)
