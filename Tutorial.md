@@ -29,3 +29,31 @@ The Eloquent-MVC provides a function for creating a project satisfied the struct
 ```lisp
 (eloquent.mvc.project::make-project "/tmp/foobar")
 ```
+
+## Write the first function
+Now let's write a function for processing request in the project "foobar". In the directory /tmp/foobar/, there's a file "foobar.lisp". Write the following code in this file:
+
+```lisp
+(defun foobar (request)
+  (request.mvc.response:respond
+   "Hello, world!"))
+```
+
+Press `C-c C-e` in Emacs to compile this form. The parameter REQUEST is ignorable, so the function FOOBAR can be called as followed:
+
+```lisp
+(foobar nil)
+```
+
+The value returned is displayed as an unreadable object. It's an instance of class ELOQUENT.MVC.RESPONSE:<RESPONSE>, and the dispatcher module in Eloquent-MVC can handle it correctly.
+
+## Define router
+The Eloquent-MVC needs an instruction to find a proper function when a HTTP request income, this instructions is called router rules. The router rules are defined in the file "router.lisp" under the directory "config/" of the project. Here it is:
+
+```lisp
+((:get "/foobar" foobar::foobar))
+```
+
+This rule means when a HTTP request, whose method is GET and path is "/foobar" or "/foobar/", will be passed as the parameter to function FOOBAR::FOOBAR. And the return value of calling this function will be send back to the client in proper form.
+
+## Configuration
