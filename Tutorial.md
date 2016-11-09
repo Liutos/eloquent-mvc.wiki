@@ -56,4 +56,36 @@ The Eloquent-MVC needs an instruction to find a proper function when a HTTP requ
 
 This rule means when a HTTP request, whose method is GET and path is "/foobar" or "/foobar/", will be passed as the parameter to function FOOBAR::FOOBAR. And the return value of calling this function will be send back to the client in proper form.
 
+The document about the router system is here: https://github.com/Liutos/eloquent-mvc/wiki/HTTP-Routing
+
 ## Configuration
+The final step before starting an Eloquent-MVC-based project is to write its configuration. The configuration is written in the file "eloquent-mvc.yaml" under the directory "config/" of project, in YAML format. Here's a simple sample:
+
+```
+application:
+  root: /tmp/foobar/
+log:
+  directory: /tmp/foobar/log/
+server:
+  port: 8087
+  server: hunchentoot
+static-file:
+  prefix: /assets/
+```
+
+The document about configuration is here: https://github.com/Liutos/eloquent-mvc/wiki/Config-File-Format
+
+## Start the web server
+Finally, the project can be startted now. Run the following code in the REPL:
+
+```lisp
+(eloquent.mvc.loader:load "/tmp/foobar/")
+```
+
+The CLACK:CLACKUP, the base of Eloquent-MVC, will start the web server, HUNCHENTOOT, listened on port number 8087, and wait for incomming HTTP request. Before testing, the directory for storing log files must be created manually. Run the following command in your favorite shell:
+
+```sh
+mkdir /tmp/foobar/log
+```
+
+And now you can go to http://localhost:8087/foobar to see the message generating by FOOBAR.
