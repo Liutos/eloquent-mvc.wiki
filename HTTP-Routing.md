@@ -72,12 +72,12 @@ At this time, according to the arg0, the symbol ID, in the action form, the disp
 (foobar "abc")
 ```
 
-# Customize calling convention
+## Customize calling convention
 There're some options can be used to customize the form of applying the action's function. They're like keyword arguments(Actully, they are), list as belowed:
-## :REQUESTP
+### :REQUESTP
 If set to logical false(NIL), the incomming HTTP request object would not be passed to the action function. Otherwise, the current request object will be cons into the arguments list, as the first argument, to the action function.
 
-## :QUERY-STRING-BIND
+### :QUERY-STRING-BIND
 Its value looks like the bindings form of a LET form. In every binding, the first element(CAR) is a variable name, and the second element will be used as the field name to extract value from query string. For example, the following binding will extract value of parameter "url" from query string, as set to keyword argument :URL, passed to the action function
 
 ```lisp
