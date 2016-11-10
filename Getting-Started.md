@@ -91,5 +91,5 @@ mkdir /tmp/foobar/log
 And now you can go to http://localhost:8087/foobar to see the message generating by FOOBAR.
 
 # Advanced topics
-- Router system. The router system is highly customizable, allows the developers to define new path-info matcher, the arguments passed to the action's function, etc.
+- Router system. The router system is highly customizable, allows the developers to define new path-info matcher, the arguments passed to the action's function, etc. See [HTTP Routing](https://github.com/Liutos/eloquent-mvc/wiki/HTTP-Routing) for details.
 - Middlewares. The middlewares can control the request process flow or change the request or response. This is also customizable.
