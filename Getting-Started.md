@@ -1,5 +1,5 @@
 # Overview
-This is a tutorial on how to use the Eloquent-MVC to develop a web application.
+This document introduces how to use Eloquent-MVC to develop a web application in simple way.
 ## Installing Eloquent-MVC
 This framework is not available on Quicklisp yet, so it must be installed into system manually. Follow the instructions belowed:
 
