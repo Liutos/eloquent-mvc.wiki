@@ -28,18 +28,21 @@ This function can be tested as followed:
 
 The return value is an instance of class `ELOQUENT.MVC.RESPONSE:<RESPONSE>`, and it would be send back to client in proper form.
 
-## Define router
-The Eloquent-MVC needs an instruction to find a proper function when a HTTP request income, this instructions is called router rules. The router rules are defined in the file "router.lisp" under the directory "config/" of the project. Here it is:
+# Define a routing rule
+In Eloquent-MVC, a routing rule would be looked up when a HTTP request came, and if the action of the first rule matched a request would be invoked, to generate a response for the client. All the routing rules are defined in file `router.lisp` under directory `config/`. Here's an example:
 
 ```lisp
 ((:get "/foobar" foobar::foobar))
 ```
 
-This rule means when a HTTP request, whose method is GET and path is "/foobar" or "/foobar/", will be passed as the parameter to function FOOBAR::FOOBAR. And the return value of calling this function will be send back to the client in proper form.
+The rule aboved explained as belowed:
+1 . `:get` is the HTTP method GET;
+1 . `"/foobar"` is the pattern a request must be matched;
+1 . `foobar::foobar` is the action
 
-The document about the router system is here: https://github.com/Liutos/eloquent-mvc/wiki/HTTP-Routing
+Therefor, an HTTP GET request with path `/foobar` would be handled by action `foobar::foobar`.
 
-## Configuration
+# Configuration
 The final step before starting an Eloquent-MVC-based project is to write its configuration. The configuration is written in the file "eloquent-mvc.yaml" under the directory "config/" of project, in YAML format. Here's a simple sample:
 
 ```
