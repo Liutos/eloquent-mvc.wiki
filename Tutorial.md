@@ -8,22 +8,25 @@ The function `ELOQUENT.MVC.PROJECT:MAKE-PROJECT` can be used to create a project
 (eloquent.mvc.project:make-project #P"/tmp/foobar")
 ```
 
-# Write the first function
-Now let's write a function for processing request in the project "foobar". In the directory /tmp/foobar/, there's a file "foobar.lisp". Write the following code in this file:
+# Define an action
+In Eloquent-MVC, a function called by dispatcher when handling a request is an action. The most simple action is a function receives a HTTP request, and sends a string response.
+
+In the `foobar` project, write the following code in file `foobar.lisp` and press `C-c C-e` to compile it:
 
 ```lisp
 (defun foobar (request)
+  (declare (ignorable request))
   (request.mvc.response:respond
    "Hello, world!"))
 ```
 
-Press `C-c C-e` in Emacs to compile this form. The parameter REQUEST is ignorable, so the function FOOBAR can be called as followed:
+This function can be tested as followed:
 
 ```lisp
 (foobar nil)
 ```
 
-The value returned is displayed as an unreadable object. It's an instance of class ELOQUENT.MVC.RESPONSE:<RESPONSE>, and the dispatcher module in Eloquent-MVC can handle it correctly.
+The return value is an instance of class `ELOQUENT.MVC.RESPONSE:<RESPONSE>`, and it would be send back to client in proper form.
 
 ## Define router
 The Eloquent-MVC needs an instruction to find a proper function when a HTTP request income, this instructions is called router rules. The router rules are defined in the file "router.lisp" under the directory "config/" of the project. Here it is:
