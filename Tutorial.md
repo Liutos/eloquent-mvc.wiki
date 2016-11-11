@@ -1,8 +1,11 @@
-## Create a project
-The Eloquent-MVC provides a function for creating a project satisfied the structure conventions quickly. This function, ELOQUENT.MVC.PROJECT::MAKE-PROJECT, is built on the QUICKPROJECT:MAKE-PROJECT. Assumes we're going to start a project named "foobar", under the directory "/tmp/", run the following Common Lisp code:
+# Overview
+This tutorial aims to develop a smallest web application in Eloquent-MVC.
+
+# Create a project
+The function ELOQUENT.MVC.PROJECT:MAKE-PROJECT can be used to create a project's directory. If the project's name is "foobar", and its parent directory is "/tmp/", the following code can create project for you:
 
 ```lisp
-(eloquent.mvc.project::make-project "/tmp/foobar")
+(eloquent.mvc.project:make-project #P"/tmp/foobar")
 ```
 
 ## Write the first function
