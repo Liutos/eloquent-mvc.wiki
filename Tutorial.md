@@ -2,13 +2,13 @@
 This tutorial aims to develop a smallest web application in Eloquent-MVC.
 
 # Create a project
-The function ELOQUENT.MVC.PROJECT:MAKE-PROJECT can be used to create a project's directory. If the project's name is "foobar", and its parent directory is "/tmp/", the following code can create project for you:
+The function `ELOQUENT.MVC.PROJECT:MAKE-PROJECT` can be used to create a project's directory. If the target project's name is `"foobar"` and its parent directory is `"/tmp/"`, the following code can create the project for you:
 
 ```lisp
 (eloquent.mvc.project:make-project #P"/tmp/foobar")
 ```
 
-## Write the first function
+# Write the first function
 Now let's write a function for processing request in the project "foobar". In the directory /tmp/foobar/, there's a file "foobar.lisp". Write the following code in this file:
 
 ```lisp
