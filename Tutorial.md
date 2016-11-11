@@ -43,9 +43,9 @@ The rule aboved explained as belowed:
 Therefor, an HTTP GET request with path `/foobar` would be handled by action `foobar::foobar`.
 
 # Configuration
-The final step before starting an Eloquent-MVC-based project is to write its configuration. The configuration is written in the file "eloquent-mvc.yaml" under the directory "config/" of project, in YAML format. Here's a simple sample:
+The Eloquent-MVC reads configuration from file `config/eloquent-mvc.yaml`. This file is in YAML format. Here's an example:
 
-```
+```yaml
 application:
   root: /tmp/foobar/
 log:
@@ -57,19 +57,21 @@ static-file:
   prefix: /assets/
 ```
 
-The document about configuration is here: https://github.com/Liutos/eloquent-mvc/wiki/Config-File-Format
-
-## Start the web server
-Finally, the project can be startted now. Run the following code in the REPL:
+# Start the server
+Enter the following code to start the web server
 
 ```lisp
-(eloquent.mvc.loader:load "/tmp/foobar/")
+(eloquent.mvc.loader:load #P"/tmp/foobar/")
 ```
 
-The CLACK:CLACKUP, the base of Eloquent-MVC, will start the web server, HUNCHENTOOT, listened on port number 8087, and wait for incomming HTTP request. Before testing, the directory for storing log files must be created manually. Run the following command in your favorite shell:
+The server `hunchentoot` started and listened on port 8087, waiting for HTTP requests. Before requesting, run the following command to create the log directory:
 
 ```sh
-mkdir /tmp/foobar/log
+mkdir /tmp/foobar/log/
 ```
 
-And now you can go to http://localhost:8087/foobar to see the message generating by FOOBAR.
+Now the server can handle HTTP request, try the following code:
+
+```sh
+curl 'http://localhost:8087/foobar'
+```
