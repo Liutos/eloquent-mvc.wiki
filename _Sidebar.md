@@ -2,7 +2,7 @@
 * [Getting Started](https://github.com/Liutos/eloquent-mvc/wiki/Getting-Started)
 * Basic Usage
     * [Tutorial](https://github.com/Liutos/eloquent-mvc/wiki/Tutorial)
-    * [Configuration](https://github.com/Liutos/eloquent-mvc/wiki/Application-Configuration)
+    * [Configuration](https://github.com/Liutos/eloquent-mvc/wiki/Configuration)
     * [HTTP Routing](https://github.com/Liutos/eloquent-mvc/wiki/HTTP-Routing)
     * [Middlewares](https://github.com/Liutos/eloquent-mvc/wiki/Middlewares)
 * Advanced Topics
