@@ -1,14 +1,19 @@
-# Order of calling middlewares
-In the configuration file named middlewares under the config/ directory, each line contains a full qualified name of function will be called when a request come in. The calling order is from top to down, each middlewares, except the first one, will be invoked depends on its previous one.
+# Introduction
+A middleware is function called before invoking a actual action function. It can modify the HTTP request before passed to the next procedure, and modify the response returned from the next procedure, too. It can also send a response back to client earlier.
 
-# Calling convention
-Every function as middlewares must be the following signature
+# Configuration
+File `config/middlewares.lisp` contains the middlewares' functions to be invoked in order. A middleware's function must be exported from its package.
+
+# Middleware prototype
+Each middleware function's parameter list looks like the following form:
 
 ```lisp
-((req eloquent.mvc.request:<request>) (next function) &key config)
+(request next &key config)
 ```
 
-When a middleware function is called, the parameter next will be filled a function which when is called also, will call the next function under the current one in the configuration file.
+* `request` is an instance of HTTP request;
+* `next` is the function for processing request at the next step;
+* `config` is the configuration of application
 
 # Built-in middlewares
 
