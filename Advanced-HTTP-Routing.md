@@ -9,3 +9,18 @@ The mode of a URI-template, such as `:normal`, is customizable. Developers're ab
   (declare (ignorable uri-template))
   (string= path-info "/foobar"))
 ```
+
+# Action
+The components as variables in a path pattern, such as `:id` in pattern `/post/:id`, can be extracted after rule matching, and passed to the action when be invoking. Specify the action like the following list can do this:
+
+```lisp
+((:get (:template "/post/:id") (foobar::foobar id)))
+```
+
+And the action `foobar::foobar` must be defined as followed:
+
+```lisp
+(defun foobar (request &key id)
+  ;;; Business logics here
+  )
+```
