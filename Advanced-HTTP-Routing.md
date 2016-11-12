@@ -24,3 +24,9 @@ And the action `foobar::foobar` must be defined as followed:
   ;;; Business logics here
   )
 ```
+
+# Invoke action
+The arguments passed to a action are controllable. Use the following keywords
+
+## :REQUESTP
+If this argument is set to `nil`, the instance of current HTTP request would not be passed to the action as the first argument. Default is `t`.
