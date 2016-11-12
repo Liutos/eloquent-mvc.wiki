@@ -7,3 +7,6 @@
     * [Middlewares](https://github.com/Liutos/eloquent-mvc/wiki/Middlewares)
 * Advanced Topics
     * [HTTP Routing](https://github.com/Liutos/eloquent-mvc/wiki/Advanced-HTTP-Routing)
+* APIs
+    * eloquent.mvc.config
+    * eloquent.mvc.controller
