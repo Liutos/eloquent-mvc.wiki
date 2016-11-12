@@ -6,4 +6,4 @@
     * [HTTP Routing](https://github.com/Liutos/eloquent-mvc/wiki/HTTP-Routing)
     * [Middlewares](https://github.com/Liutos/eloquent-mvc/wiki/Middlewares)
 * Advanced Topics
-    * HTTP Routing
+    * [HTTP Routing](https://github.com/Liutos/eloquent-mvc/wiki/Advanced-HTTP-Routing)
