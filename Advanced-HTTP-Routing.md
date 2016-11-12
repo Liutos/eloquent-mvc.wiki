@@ -28,5 +28,14 @@ And the action `foobar::foobar` must be defined as followed:
 # Invoke action
 The arguments passed to a action are controllable. Use the following keywords
 
+## :QUERY-STRING-BIND
+this option controls the keyword arguments passed to a action. The value of this option has the following structure:
+
+```lisp
+"(" ["(" variable-name query-string-field ")"]* ")"
+```
+
+The `variable-name` would bind to a value extract from request's query string by the key `query-string-field`, and all variables will be passed to action as keyword arguments. For example, if this option's value if `((url "url"))`, the action is called like `(action request :url url-from-query-string)`.
+
 ## :REQUESTP
 If this argument is set to `nil`, the instance of current HTTP request would not be passed to the action as the first argument. Default is `t`.
