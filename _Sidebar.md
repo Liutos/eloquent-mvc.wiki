@@ -5,6 +5,7 @@
     * [Configuration](https://github.com/Liutos/eloquent-mvc/wiki/Configuration)
     * [HTTP Routing](https://github.com/Liutos/eloquent-mvc/wiki/HTTP-Routing)
     * [Middlewares](https://github.com/Liutos/eloquent-mvc/wiki/Middlewares)
+    * [Template System](https://github.com/Liutos/eloquent-mvc/wiki/Template-System)
 * Advanced Topics
     * [HTTP Routing](https://github.com/Liutos/eloquent-mvc/wiki/Advanced-HTTP-Routing)
 * APIs
