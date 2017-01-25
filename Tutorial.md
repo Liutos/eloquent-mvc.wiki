@@ -16,7 +16,7 @@ In the `foobar` project, write the following code in file `foobar.lisp` and pres
 ```lisp
 (defun foobar (request)
   (declare (ignorable request))
-  (request.mvc.response:respond
+  (eloquent.mvc.response:respond
    "Hello, world!"))
 ```
 
