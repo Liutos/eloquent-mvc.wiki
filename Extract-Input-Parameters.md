@@ -1,0 +1,1 @@
+There're some macros defined in package `ELOQUENT.MVC.CONTROLLER` for extracting values and binding them to variables declared by developers, similar to macros such as `WITH-ACCESSORS` or `WITH-SLOTS`. The following is their introduction.
