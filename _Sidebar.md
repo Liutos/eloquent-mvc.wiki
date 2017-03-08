@@ -6,7 +6,7 @@
     * [HTTP Routing](https://github.com/Liutos/eloquent-mvc/wiki/HTTP-Routing)
     * [Middlewares](https://github.com/Liutos/eloquent-mvc/wiki/Middlewares)
     * [Template System](https://github.com/Liutos/eloquent-mvc/wiki/Template-System)
-    * [Extract Input Parameter]()
+    * [Extract Input Parameters](https://github.com/Liutos/eloquent-mvc/wiki/Extract-Input-Parameters)
 * Advanced Topics
     * [HTTP Routing](https://github.com/Liutos/eloquent-mvc/wiki/Advanced-HTTP-Routing)
 * APIs
